@@ -70,6 +70,8 @@ The test runner compiles all copied Python source, creates a temporary single-di
 
 GitHub Actions checks syntax/automated tests on every push/PR if the repository has Actions enabled. Never set CI secrets for live services or run `--apply`/`--production` in CI.
 
+See [Site adaptation](docs/SITE_ADAPTATION.md) for current customization instructions.
+
 ## Maintainer improvement backlog
 
 1. Move timezone, ChurchCRM Type/Calendar IDs, room names and Home Assistant entity IDs to validated external configuration.
