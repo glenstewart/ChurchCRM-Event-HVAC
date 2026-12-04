@@ -1,3 +1,3 @@
-# Licensing decision required
+# Licensing
 
-No open-source LICENSE file is included in this private staging snapshot because the project owner has not yet approved a license. Before a public release, decide whether to use MIT, Apache-2.0, GPL or another compatible license and review third-party code provenance. Retain applicable upstream notices and permissions. Until then, do not represent the repository as freely redistributable under MIT.
+The project owner selected CC0 1.0 Universal. See [LICENSE](LICENSE). This dedication applies to original project material to the extent the owner holds the relevant rights. Third-party dependencies, trademarks and other third-party material retain their respective terms. No warranty or live-installation certification is implied.
