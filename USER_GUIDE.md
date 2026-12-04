@@ -59,6 +59,8 @@ The HVAC controller checks the Velair season, automatic scheduling/diagnostics, 
 
 When changing rooms or thermostats, confirm the exact entity IDs in Home Assistant and test in a nonproduction environment. Do not rely on the code's current mappings at another church.
 
+See [Site adaptation](docs/SITE_ADAPTATION.md) for the exact configuration locations and validation sequence.
+
 ## Limitations
 
-All-day events whose ChurchCRM times look like midnight-to-midnight are treated conservatively. Unknown room assignments are rejected for HVAC interpretation. The importer may preserve large title/description overflow in ChurchCRM event Text; the data layout is intentionally structured. The existing product is tailored to a single church and still needs configuration extraction and installer work before broad public release.
+All-day events whose ChurchCRM times look like midnight-to-midnight are treated conservatively. Unknown room assignments are rejected for HVAC interpretation. The importer may preserve large title/description overflow in ChurchCRM event Text; the data layout is intentionally structured. The existing product is tailored to a single church and requires manual site adaptation; external configuration and a live installer are future improvements.
