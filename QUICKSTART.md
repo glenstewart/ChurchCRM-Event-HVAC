@@ -2,6 +2,8 @@
 
 **This repository is an original-installation snapshot. It is not yet a universal one-command installer.** Initial development/testing belongs on a separate Linux machine, not the church's live server.
 
+Read [Site adaptation](docs/SITE_ADAPTATION.md) before configuring a different church.
+
 ## Prerequisites
 
 - Linux with Python 3.12 (original deployment: Linux Mint 22.3)
