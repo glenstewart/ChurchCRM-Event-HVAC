@@ -49,4 +49,4 @@ The original installation completed a live heating-event lifecycle, including pr
 
 ## Release policy
 
-This is a pre-release source snapshot prepared for **private** repository review. No installer, public release, deployment to a different church, or license grant is asserted. The project requires an explicit license decision before distribution.
+This is a pre-release source snapshot prepared for **private** repository review. The project owner selected [CC0 1.0 Universal](LICENSE). Third-party materials retain their own terms. A safe source-staging helper is available; no automated live installer or independent live deployment is certified.
