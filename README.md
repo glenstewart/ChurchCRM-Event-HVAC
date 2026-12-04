@@ -4,7 +4,7 @@
 
 A working, church-specific integration that synchronizes a **Google Calendar** event feed into **ChurchCRM**, then reads ChurchCRM event-room assignments to request temporary **Home Assistant / Velair** thermostat temperatures.
 
-> **Status: private staging snapshot, not a general-purpose release.** The calendar synchronization and HVAC controller operated in production in December 2026, including an observed heating-event lifecycle. Room names, thermostat entity IDs, ChurchCRM import IDs and time zone are **specific to the original installation** and must be adapted and tested before deployment elsewhere. This archive has not been tested as an independent, clean install.
+> **Status: private staging snapshot, not a general-purpose release.** The calendar synchronization and HVAC controller operated in production in December 2026, including an observed heating-event lifecycle. Room names, thermostat entity IDs, ChurchCRM import IDs and time zone are **specific to the original installation** and must be adapted and tested before deployment elsewhere. The offline regression suite passes in GitHub Actions. An independent live clean-install acceptance test has not been performed.
 
 ![System flow](docs/architecture-infographic.png)
 
@@ -45,7 +45,7 @@ Google Calendar remains a temporary authoring source. The intended future archit
 
 ## Observed production acceptance
 
-On 2026-12-03 (America/New_York), a Church Board Meeting assigned to FELLOWSHP HALL caused a verified temporary heating target at 17:05 (69°F), a renewal at 19:05 and natural Velair expiration around 21:05. By 21:35 the thermostat target was back to 58°F. The logs verify **setpoints/override states**, not room air temperature, operating cost, or every future event.
+The original installation completed a live heating-event lifecycle, including preconditioning, renewal of an owned temporary override, and natural expiration back to the scheduled temperature. Logs verify setpoints and override states, not measured room temperature or energy savings. Cooling-season operation and independent installations have not undergone equivalent live acceptance testing.
 
 ## Release policy
 
