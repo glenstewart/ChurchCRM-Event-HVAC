@@ -1,0 +1,20 @@
+[Unit]
+Description=Google Calendar to ChurchCRM Synchronization
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=calendar-sync
+Group=calendar-sync
+WorkingDirectory=/opt/church-event-integration/calendar
+ExecStart=/opt/church-event-integration/calendar/.venv/bin/python calendar_sync.py --apply
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/church-event-integration/calendar
+TimeoutStartSec=10min
+StandardOutput=journal
+StandardError=journal

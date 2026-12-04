@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Church Event Locations",
+  "version": "0.2.2",
+  "description": "Select church rooms, external address and online URL in Google Calendar.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://calendar.google.com/*"
+      ],
+      "js": [
+        "rooms.js",
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+[Unit]
+Description=ChurchCRM event HVAC periodic controller
+[Timer]
+OnCalendar=*-*-* *:05,35:00
+Persistent=false
+AccuracySec=1s
+RandomizedDelaySec=0
+Unit=church-hvac.service
+[Install]
+WantedBy=timers.target

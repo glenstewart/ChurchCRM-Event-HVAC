@@ -1,0 +1,20 @@
+[Unit]
+Description=ChurchCRM Calendar HVAC Controller
+Wants=network-online.target
+After=network-online.target church-calendar-sync.service
+
+[Service]
+Type=oneshot
+User=calendar-sync
+Group=calendar-sync
+WorkingDirectory=/opt/church-event-integration/calendar
+ExecStart=/usr/bin/flock -w 600 /opt/church-event-integration/calendar/sync-production/lock /opt/church-event-integration/calendar/.venv/bin/python -u hvac_calendar_multi.py --production
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/church-event-integration/calendar
+TimeoutStartSec=20min
+StandardOutput=journal
+StandardError=journal

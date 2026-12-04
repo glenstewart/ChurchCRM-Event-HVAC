@@ -1,0 +1,27 @@
+# Never commit service credentials or private calendar feeds
+calendar-url*.txt
+churchcrm-api-key.txt
+churchcrm-url.txt
+homeassistant-token.txt
+homeassistant-url.txt
+*.ics
+*.sqlite
+*.sqlite-*
+*.db
+*.log
+sync-production/
+sync-simulation/
+hvac-h4-pilot/
+backups/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.env
+.env.*
+*.bak
+*.backup
+*~
+.DS_Store

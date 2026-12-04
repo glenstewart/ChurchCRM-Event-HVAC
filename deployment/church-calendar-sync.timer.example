@@ -1,0 +1,10 @@
+[Unit]
+Description=Google Calendar to ChurchCRM periodic synchronization
+[Timer]
+OnCalendar=*-*-* *:00,30:00
+Persistent=true
+AccuracySec=1s
+RandomizedDelaySec=0
+Unit=church-calendar-sync.service
+[Install]
+WantedBy=timers.target

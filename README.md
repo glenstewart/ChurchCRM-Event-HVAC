@@ -1,0 +1,52 @@
+# ChurchCRM-Event-HVAC
+
+## Event-Based HVAC Automation for ChurchCRM and Home Assistant using Velair
+
+A working, church-specific integration that synchronizes a **Google Calendar** event feed into **ChurchCRM**, then reads ChurchCRM event-room assignments to request temporary **Home Assistant / Velair** thermostat temperatures.
+
+> **Status: private staging snapshot, not a general-purpose release.** The calendar synchronization and HVAC controller operated in production in December 2026, including an observed heating-event lifecycle. Room names, thermostat entity IDs, ChurchCRM import IDs and time zone are **specific to the original installation** and must be adapted and tested before deployment elsewhere. This archive has not been tested as an independent, clean install.
+
+![System flow](docs/architecture-infographic.png)
+
+## Architecture
+
+```mermaid
+flowchart TD
+    G[Google Calendar: temporary event and location source]
+    C[ChurchCRM: central event repository]
+    H[Home Assistant + Velair]
+    T[Church thermostats]
+    G -->|ICS feed, Python sync| C
+    C -->|Event + room inventory, Python HVAC controller| H
+    H -->|Temporary temperature setpoint| T
+```
+
+- **Browser extension** (`browser-extension/`): adds a structured room, address and online URL entry workflow to Google Calendar.
+- **Calendar importer** (`calendar-sync/`): ingests recurring and individual events from a private ICS feed, stores a protected import mapping, and updates ChurchCRM through its API.
+- **HVAC controller** (`hvac-controller/`): reads ChurchCRM import records and Velair state, requests 69°F heating or 72°F cooling for eligible designated rooms, and preserves human overrides.
+- **Deployment examples** (`deployment/`): Linux systemd scheduling examples. Review and adapt before enabling.
+- **Tests** (`tests/`): regression tests and the tests embedded in modules.
+- **Documentation** (`docs/`): user guide, developer notes, operations and security.
+
+## Read this first
+
+1. [Quick start](QUICKSTART.md) — safe local setup, test order and deployment prerequisites.
+2. [In-depth usage](USER_GUIDE.md) — events, overrides, changes, safety and recovery.
+3. [Developer guide](DEVELOPER.md) — file-by-file architecture, test strategy, assumptions.
+4. [Security policy](SECURITY.md) — credential isolation and safe publication.
+
+## Important distinctions
+
+This system requests **temporary setpoint changes**, not HVAC operating modes. Velair remains responsible for scheduling and deciding whether equipment runs. An OFF thermostat may ignore a temperature request; the controller does not turn it on.
+
+The automatic calendar importer uses fixed ChurchCRM **Type ID 3** and **Calendar ID 3** in the included snapshot. The Home Assistant entities and room mapping also come from the original church. **Do not enable production writes without validating all IDs and replacing the mappings.**
+
+Google Calendar remains a temporary authoring source. The intended future architecture starts from ChurchCRM after sufficient native location entry support becomes available.
+
+## Observed production acceptance
+
+On 2026-12-03 (America/New_York), a Church Board Meeting assigned to FELLOWSHP HALL caused a verified temporary heating target at 17:05 (69°F), a renewal at 19:05 and natural Velair expiration around 21:05. By 21:35 the thermostat target was back to 58°F. The logs verify **setpoints/override states**, not room air temperature, operating cost, or every future event.
+
+## Release policy
+
+This is a pre-release source snapshot prepared for **private** repository review. No installer, public release, deployment to a different church, or license grant is asserted. The project requires an explicit license decision before distribution.
