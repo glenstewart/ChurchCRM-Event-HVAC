@@ -27,6 +27,20 @@ Preferred complete offline regression command:
 python tools/run_offline_tests.py
 ```
 
+## Prepare a fresh runtime directory
+
+From the repository root, run:
+
+```bash
+python tools/stage_runtime.py --destination ~/church-event-hvac-evaluation
+cd ~/church-event-hvac-evaluation
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+The destination must not already exist. This helper copies only source and dependencies, not secrets or state, and does not install or enable services. It preserves the flat module layout required by the original software. Do not use it to upgrade a live installation.
+
 ## Browser extension
 
 In Chrome, visit `chrome://extensions`, switch on Developer mode, and choose **Load unpacked**. Select `browser-extension/` (the directory with `manifest.json`), then reload Google Calendar. Use the location selector in the **full event editor**; choose rooms, an external address and/or an online URL. `TBD` deliberately means no HVAC association.
