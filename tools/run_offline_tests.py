@@ -9,6 +9,7 @@ import shutil
 import py_compile
 
 ROOT = Path(__file__).resolve().parent.parent
+subprocess.run([sys.executable, str(ROOT / 'tools/stage_runtime.py'), '--self-test'], check=True)
 with tempfile.TemporaryDirectory(prefix='church-event-tests-') as td:
     stage = Path(td)
     for directory in ('calendar-sync', 'hvac-controller'):
