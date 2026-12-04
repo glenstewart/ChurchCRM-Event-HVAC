@@ -75,6 +75,6 @@ GitHub Actions checks syntax/automated tests on every push/PR if the repository 
 1. Move timezone, ChurchCRM Type/Calendar IDs, room names and Home Assistant entity IDs to validated external configuration.
 2. Build a dry-run-first installer with systemd unit templates and rollback.
 3. Add fixture-driven integration tests for different ChurchCRM versions and Velair releases.
-4. Decide on a license and review dependencies before public publication.
+4. Retain third-party notices and review dependency terms; the project owner selected CC0 1.0 Universal.
 5. Design native ChurchCRM event/location authoring and remove the temporary Google Calendar source when practical.
 6. Build printable monthly calendar generation as a separate future component (not yet included).
