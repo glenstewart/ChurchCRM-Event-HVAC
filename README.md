@@ -4,7 +4,7 @@
 
 A working, church-specific integration that synchronizes a **Google Calendar** event feed into **ChurchCRM**, then reads ChurchCRM event-room assignments to request temporary **Home Assistant / Velair** thermostat temperatures.
 
-> **Status: private staging snapshot, not a general-purpose release.** The calendar synchronization and HVAC controller operated in production in December 2026, including an observed heating-event lifecycle. Room names, thermostat entity IDs, ChurchCRM import IDs and time zone are **specific to the original installation** and must be adapted and tested before deployment elsewhere. The offline regression suite passes in GitHub Actions. An independent live clean-install acceptance test has not been performed.
+> **Status: v0.1.0 Beta — original-installation baseline.** The calendar synchronization and HVAC controller operated in production in December 2026, including an observed heating-event lifecycle. Room names, thermostat entity IDs, ChurchCRM import IDs and time zone are **specific to the original installation** and must be adapted and tested before deployment elsewhere. The offline regression suite passes in GitHub Actions. An independent live clean-install acceptance test has not been performed.
 
 ![System flow](docs/architecture-infographic.png)
 
@@ -35,6 +35,8 @@ flowchart TD
 3. [Developer guide](DEVELOPER.md) — file-by-file architecture, test strategy, assumptions.
 4. [Security policy](SECURITY.md) — credential isolation and safe publication.
 
+For other installations, read [Site adaptation](docs/SITE_ADAPTATION.md) before deployment.
+
 ## Important distinctions
 
 This system requests **temporary setpoint changes**, not HVAC operating modes. Velair remains responsible for scheduling and deciding whether equipment runs. An OFF thermostat may ignore a temperature request; the controller does not turn it on.
@@ -49,4 +51,4 @@ The original installation completed a live heating-event lifecycle, including pr
 
 ## Release policy
 
-This is a pre-release source snapshot prepared for **private** repository review. The project owner selected [CC0 1.0 Universal](LICENSE). Third-party materials retain their own terms. A safe source-staging helper is available; no automated live installer or independent live deployment is certified.
+This beta preserves the original production baseline. The project owner selected [CC0 1.0 Universal](LICENSE). Third-party materials retain their own terms. A safe source-staging helper is available; no automated live installer or independent live deployment is certified.
