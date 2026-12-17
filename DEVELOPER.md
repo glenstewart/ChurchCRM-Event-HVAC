@@ -22,7 +22,7 @@ Production originally used **one Python directory** for all modules. This reposi
 2. Stable identity derived from UID and (for recurring events) original recurrence ID → ChurchCRM importer Type 3 and dedicated import calendar 3.
 3. The imported ChurchCRM record's `Text` contains location information first; oversized descriptive text is separated by `--- Google Calendar details ---`.
 4. GET `/api/events` → active imported events with valid structured rooms → Home Assistant entity set.
-5. GET `/api/states` → Velair season, schedule enablement, diagnostics and per-thermostat override sensors.
+5. GET `/api/states` → Velair season, schedule enablement, diagnostics and per-thermostat override sensors. Diagnostics are reported for visibility but do not globally veto ChurchCRM scheduling; individual zones continue through the existing independent execution path.
 6. POST `/api/services/climate/set_temperature` only if authorization, ownership and event window checks succeed.
 7. Persist observed ownership state in SQLite; let Velair expire overrides naturally.
 
