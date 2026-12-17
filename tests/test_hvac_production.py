@@ -22,6 +22,16 @@ class Production(unittest.TestCase):
                 if live: send.assert_called_once_with(allowed[0],69,allowed)
                 else: send.assert_not_called()
                 self.assertEqual((Path(d)/'hvac-h4-pilot/state.sqlite').exists(),live)
+    def test_diagnostics_do_not_veto_production_gate(self):
+        clock=lambda: __import__('datetime').datetime(2026,12,17,9,0,tzinfo=m.ZONE)
+        for diagnostics in ('ok','warning','error','unknown',None):
+            controls=('Heating Season','on','scheduled',diagnostics)
+            with self.subTest(diagnostics=diagnostics), patch.object(m,'fetch_events',return_value=[]), patch.object(m,'inventory',return_value=([],{'invalid':0})), patch.object(m,'fetch_states',return_value={}), patch.object(m,'evaluate',return_value=(controls,{},[])):
+                self.assertTrue(m.read_live(clock)[2])
+        for auto,scheduler in [('off','scheduled'),('on','unavailable')]:
+            controls=('Heating Season',auto,scheduler,'warning')
+            with self.subTest(auto=auto,scheduler=scheduler), patch.object(m,'fetch_events',return_value=[]), patch.object(m,'inventory',return_value=([],{'invalid':0})), patch.object(m,'fetch_states',return_value={}), patch.object(m,'evaluate',return_value=(controls,{},[])):
+                self.assertFalse(m.read_live(clock)[2])
     def test_transport_scope(self):
         for e,t,scope in [('climate.unknown',69,m.DESTINATIONS),(m.DESTINATIONS[0],70,m.DESTINATIONS),(m.DESTINATIONS[0],69,[])]:
             with self.assertRaises(ValueError): m.send(e,t,scope)

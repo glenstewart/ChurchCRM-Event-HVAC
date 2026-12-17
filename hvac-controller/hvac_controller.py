@@ -27,7 +27,7 @@ def fetch_states():
 def evaluate(rows, now, states):
     def state(e): return states.get(e,{}).get('state')
     season,auto,scheduler,diagnostics=[state(e) for e in GLOBALS]
-    enabled=auto=='on' and diagnostics=='ok' and scheduler in ('scheduled','override_active','paused','idle')
+    enabled=auto=='on' and scheduler in ('scheduled','override_active','paused','idle')
     snap={}
     for e in CLIMATES:
         c=states.get(e,{}); o=states.get('sensor.velair_'+e.split('.')[1]+'_override',{})
@@ -51,7 +51,12 @@ class Tests(unittest.TestCase):
     def test_same(self): self.s[self.e]['attributes']['temperature']=69; self.assertEqual(self.actions()[0][1],[68,69])
     def test_override(self): self.s[self.o]['state']='paused'; self.assertEqual(self.actions()[0][1],[])
     def test_missing(self): del self.s[self.e]; self.assertEqual(self.actions()[0][1],[])
-    def test_diagnostics(self): self.s[GLOBALS[3]]['state']='unknown'; self.assertEqual(self.actions()[0][1],[])
+    def test_diagnostics_do_not_block_zones(self):
+        for status in ('ok','warning','error','unknown',None):
+            with self.subTest(diagnostics=status):
+                if status is None: self.s.pop(GLOBALS[3],None)
+                else: self.s[GLOBALS[3]]={'state':status}
+                self.assertEqual(self.actions()[0][1],[69])
     def test_future(self): self.rows=[sample(self.n,121)]; self.assertEqual(self.actions(),[])
     def test_group(self): self.rows=[sample(self.n,entity='climate.sanctuary_n')]; self.assertEqual(self.actions()[0][1],[])
     def test_cooling(self): self.s[GLOBALS[0]]['state']='Cooling Season'; self.assertEqual(self.actions()[0][1],[72])
