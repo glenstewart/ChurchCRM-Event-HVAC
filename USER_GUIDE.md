@@ -12,7 +12,7 @@ The current extension's consolidated labels include **Sanctuary** (three mapped 
 
 ## Schedules
 
-The original deployment runs calendar synchronization at :00 and :30, and the HVAC controller at :05 and :35 each hour (America/New_York). This creates a five-minute nominal gap after each calendar run. The calendar importer tracks 90 days of upcoming events. The HVAC controller reads seven days and preconditions starting 60 minutes before eligible events.
+The original deployment runs calendar synchronization at :00 and :30, and the HVAC controller at :05 and :35 each hour (America/New_York). This creates a five-minute nominal gap after each calendar run. The calendar importer tracks 90 days of upcoming events. The HVAC controller reads seven days and preconditions starting 120 minutes before eligible events.
 
 ## Heating and cooling
 
@@ -21,7 +21,7 @@ The original deployment runs calendar synchronization at :00 and :30, and the HV
 | Event setpoint | 69°F | 72°F |
 | Normal unoccupied Velair baseline *in the original church* | 58°F | 82°F |
 | Override length | 120 minutes | 120 minutes |
-| Preconditioning | 60 minutes before | 60 minutes before |
+| Preconditioning | 120 minutes before | 120 minutes before |
 
 Heating/cooling season is selected **manually** in Velair. The controller sends **temperature setpoint commands only**, never turns a thermostat on or changes heat/cool/off. Velair handles ordinary scheduling and equipment state. An OFF unit may ignore a temperature request. Human-initiated overrides take precedence.
 

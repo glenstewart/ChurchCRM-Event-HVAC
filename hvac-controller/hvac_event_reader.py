@@ -54,7 +54,7 @@ def inventory(events,now,days):
             targets=list(dict.fromkeys(ENTITIES[d] for r in rooms for d in ROOMS[r]))
             # ChurchCRM import does not preserve the ICS all-day flag.
             ambiguous= start.hour==start.minute==start.second==0 and end.hour==end.minute==end.second==0
-            lead=start-timedelta(hours=1)
+            lead=start-timedelta(hours=2)
             status='REVIEW MIDNIGHT INTERVAL' if ambiguous else 'OCCUPIED' if start<=now else 'PRECONDITION' if lead<=now else 'UPCOMING'
             rows.append((start,end,lead,str(e['Title']),str(e['Id']),rooms,targets,status))
             counts['included']+=1
@@ -70,8 +70,10 @@ class Tests(unittest.TestCase):
     def test_mapping(self): self.assertEqual(self.row()[0][6],['climate.sanctuary_n','climate.sanctuary_w','climate.sanctuary_cool','climate.gym_east','climate.gym_west','climate.2s_3s'])
     def test_trimmed_url(self): self.assertEqual(self.row(Text=self.e['Text'].rstrip()),self.row())
     def test_precondition(self): self.assertEqual(self.row()[0][-1],'PRECONDITION')
+    def test_two_hour_precondition_boundary(self): self.assertEqual(self.row(Start='2026-11-28 16:00:00',End='2026-11-28 17:00:00')[0][-1],'PRECONDITION')
+    def test_before_two_hour_boundary(self): self.assertEqual(self.row(Start='2026-11-28 16:01:00',End='2026-11-28 17:00:00')[0][-1],'UPCOMING')
     def test_ongoing(self): self.assertEqual(self.row(Start='2026-11-28 13:00:00')[0][-1],'OCCUPIED')
-    def test_future(self): self.assertEqual(self.row(Start='2026-11-28 15:30:00')[0][-1],'UPCOMING')
+    def test_future(self): self.assertEqual(self.row(Start='2026-11-28 15:30:00')[0][-1],'PRECONDITION')
     def test_inactive(self): self.assertFalse(self.row(InActive=1))
     def test_native(self): self.assertFalse(self.row(Type=1))
     def test_tbd(self): self.assertFalse(self.row(Text='TBD'))
@@ -90,7 +92,7 @@ def main():
     if not 1<=a.days<=90: p.error('--days must be 1 through 90')
     try:
         now=datetime.now(ZONE); events=fetch_events(); rows,counts=inventory(events,now,a.days)
-        print(f'HVAC event reader v0.1.3 | READ ONLY | {now:%Y-%m-%d %H:%M:%S %Z} | {a.days} days')
+        print(f'HVAC event reader v0.1.4 | READ ONLY | {now:%Y-%m-%d %H:%M:%S %Z} | {a.days} days')
         print(f'ChurchCRM records: {len(events)}')
         for k,v in counts.items(): print(f'  {k}: {v}')
         for start,end,lead,title,id_,rooms,targets,status in rows:

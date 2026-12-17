@@ -52,7 +52,7 @@ class Tests(unittest.TestCase):
     def test_override(self): self.s[self.o]['state']='paused'; self.assertEqual(self.actions()[0][1],[])
     def test_missing(self): del self.s[self.e]; self.assertEqual(self.actions()[0][1],[])
     def test_diagnostics(self): self.s[GLOBALS[3]]['state']='unknown'; self.assertEqual(self.actions()[0][1],[])
-    def test_future(self): self.rows=[sample(self.n,61)]; self.assertEqual(self.actions(),[])
+    def test_future(self): self.rows=[sample(self.n,121)]; self.assertEqual(self.actions(),[])
     def test_group(self): self.rows=[sample(self.n,entity='climate.sanctuary_n')]; self.assertEqual(self.actions()[0][1],[])
     def test_cooling(self): self.s[GLOBALS[0]]['state']='Cooling Season'; self.assertEqual(self.actions()[0][1],[72])
 

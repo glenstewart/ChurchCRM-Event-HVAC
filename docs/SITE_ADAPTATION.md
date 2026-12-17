@@ -14,7 +14,7 @@ This beta preserves the original installation's operational code. There is no ex
 | HVAC mapping | hvac-controller/hvac_event_reader.py: ROOMS and ENTITIES | Ten original climate entities |
 | Event temperatures | hvac-controller/hvac_decision.py: TARGETS | 69°F heat, 72°F cool |
 | Adjacent setpoints | hvac-controller/hvac_lifecycle.py; hvac-controller/hvac_calendar_multi.py transport allowlist | 68→69, 73→72 |
-| Preconditioning | hvac-controller/hvac_event_reader.py: inventory | 60 minutes |
+| Preconditioning | hvac-controller/hvac_event_reader.py: inventory | 120 minutes |
 | Velair hold | Velair External Adjustments settings | 120 minutes |
 | Service schedule | deployment timer examples | :00/:30 import; :05/:35 HVAC |
 
