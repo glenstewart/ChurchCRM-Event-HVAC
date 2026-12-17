@@ -48,7 +48,7 @@ Key CLI modes: `--dry-run` (nonwriting preview), `--apply` (live sync), `--produ
 
 ## HVAC lifecycle
 
-- Event heat 69°F / cool 72°F; two-hour Velair override, 60-minute preconditioning.
+- Event heat 69°F / cool 72°F; two-hour Velair override, 120-minute preconditioning.
 - Manual season selector and Velair automatic scheduling must be in known eligible states.
 - No commands to change HVAC operating modes.
 - When a thermostat target already equals the event target, send a brief adjacent setpoint (68→69 or 73→72) to trigger Velair's external-adjustment hold; verify each stage.
