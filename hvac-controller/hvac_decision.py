@@ -29,7 +29,7 @@ def decide(rows, now, season, automatic, overrides):
 
 def sample(now, start_offset=30, end_offset=120, entity='climate.gym_east', event_id='64', status='UPCOMING'):
     start=now+timedelta(minutes=start_offset)
-    return (start,now+timedelta(minutes=end_offset),start-timedelta(hours=1),'Test',event_id,[],[entity],status)
+    return (start,now+timedelta(minutes=end_offset),start-timedelta(hours=2),'Test',event_id,[],[entity],status)
 
 class Tests(unittest.TestCase):
     def setUp(self):
@@ -39,8 +39,8 @@ class Tests(unittest.TestCase):
         return decide([sample(self.now)] if rows is None else rows,self.now,season,automatic,{self.entity:'none'} if overrides is None else overrides)
     def test_heat(self): self.assertEqual(self.plan()[0][1:],(69,['64'],'eligible'))
     def test_cool(self): self.assertEqual(self.plan(season='Cooling Season')[0][1],72)
-    def test_future(self): self.assertEqual(self.plan([sample(self.now,61)]),[])
-    def test_lead_boundary(self): self.assertEqual(self.plan([sample(self.now,60)])[0][-1],'eligible')
+    def test_future(self): self.assertEqual(self.plan([sample(self.now,121)]),[])
+    def test_lead_boundary(self): self.assertEqual(self.plan([sample(self.now,120)])[0][-1],'eligible')
     def test_occupied(self): self.assertEqual(self.plan([sample(self.now,-30)])[0][-1],'eligible')
     def test_end_boundary(self): self.assertEqual(self.plan([sample(self.now,-30,0)]),[])
     def test_overlap(self): self.assertEqual(self.plan([sample(self.now),sample(self.now,event_id='65')])[0][2],['64','65'])
