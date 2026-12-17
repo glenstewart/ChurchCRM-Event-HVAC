@@ -14,8 +14,8 @@ def read_live(clock):
     rows, counts=inventory(fetch_events(),clock(),7)
     if counts['invalid']: raise ValueError('Invalid CRM records')
     controls,snap,_=evaluate([],clock(),fetch_states())
-    season,auto,scheduler,diag=controls
-    return rows,season,auto=='on' and scheduler in ('scheduled','override_active','paused','idle') and diag=='ok',snap
+    season,auto,scheduler,_diagnostics=controls
+    return rows,season,auto=='on' and scheduler in ('scheduled','override_active','paused','idle'),snap
 
 def send(entity,target,allowed):
     if entity not in allowed or entity not in DESTINATIONS or target not in (68,69,72,73): raise ValueError('Pilot scope exceeded')
