@@ -73,7 +73,7 @@ class Tests(unittest.TestCase):
     def test_two_hour_precondition_boundary(self): self.assertEqual(self.row(Start='2026-11-28 16:00:00',End='2026-11-28 17:00:00')[0][-1],'PRECONDITION')
     def test_before_two_hour_boundary(self): self.assertEqual(self.row(Start='2026-11-28 16:01:00',End='2026-11-28 17:00:00')[0][-1],'UPCOMING')
     def test_ongoing(self): self.assertEqual(self.row(Start='2026-11-28 13:00:00')[0][-1],'OCCUPIED')
-    def test_future(self): self.assertEqual(self.row(Start='2026-11-28 15:30:00')[0][-1],'UPCOMING')
+    def test_future(self): self.assertEqual(self.row(Start='2026-11-28 15:30:00')[0][-1],'PRECONDITION')
     def test_inactive(self): self.assertFalse(self.row(InActive=1))
     def test_native(self): self.assertFalse(self.row(Type=1))
     def test_tbd(self): self.assertFalse(self.row(Text='TBD'))
